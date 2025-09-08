@@ -1,0 +1,28 @@
+{
+  "name": "postmind",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "clean": "turbo run clean && git clean -xdf .turbo .cache pnpm-lock.yaml node_modules",
+    "format": "turbo run format --continue -- --cache --cache-location .cache/.prettiercache",
+    "format:fix": "turbo run format --continue -- --write --cache --cache-location .cache/.prettiercache",
+    "lint": "turbo run lint --continue -- --cache --cache-location .cache/.eslintcache",
+    "lint:fix": "turbo run lint --continue -- --fix --cache --cache-location .cache/.eslintcache",
+    "db:generate": "pnpm --filter=@acme/db db:generate",
+    "db:migrate": "pnpm --filter=@acme/db db:migrate",
+    "db:studio": "pnpm --filter=@acme/db db:studio"
+  },
+  "devDependencies": {
+    "@acme/prettier-config": "workspace:*",
+    "eslint": "^9.34.0",
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.6",
+    "typescript": "5.9.2"
+  },
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "prettier": "@acme/prettier-config"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "@acme/email",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./templates/*": "./src/templates/*.tsx"
+  },
+  "scripts": {
+    "clean": "git clean -xdf .turbo .cache node_modules",
+    "dev": "email dev --dir ./src/templates --port 9999",
+    "format": "prettier --check . --ignore-path ../../.gitignore",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@acme/utils": "workspace:*",
+    "@react-email/components": "^0.1.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "react-email": "^4.0.17",
+    "resend": "^4.6.0"
+  },
+  "devDependencies": {
+    "@acme/eslint-config": "workspace:*",
+    "@acme/tsconfig": "workspace:*",
+    "@react-email/preview-server": "4.2.8",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.0.10",
+    "@types/react": "19.1.6",
+    "@types/react-dom": "19.1.5",
+    "eslint": "^9.28.0",
+    "next": "^15.3.4",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3"
+  },
+  "prettier": "@acme/prettier-config"
+}
